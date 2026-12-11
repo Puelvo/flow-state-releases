@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow State · Gizlilik Politikası</title>
+<!-- İçerik docs/GIZLILIK.md ile aynıdır; birini değiştirince ötekini de güncelle. -->
+<style>
+  :root { --bg:#FFF7EE; --card:#FFFFFF; --line:#F1E3D6; --text:#3B2C25; --muted:#8A766A; --accent:#5B8CFF; --soft:#FBF0E6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1E1B27; --card:#353042; --line:#4D465C; --text:#F5EEE7; --muted:#ADA2B4; --accent:#7FA6FF; --soft:#443D53; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  article { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:28px 30px; margin-bottom:28px; }
+  h1 { font-size:1.9rem; line-height:1.2; margin:0 0 6px; font-weight:900; }
+  h2 { font-size:1.15rem; margin:28px 0 8px; font-weight:800; }
+  p, li { margin:0 0 10px; }
+  ul { padding-left:22px; margin:0 0 10px; }
+  .meta { color:var(--muted); font-size:.92rem; margin:0 0 18px; }
+  .lang { display:flex; gap:10px; margin:0 0 18px; }
+  .lang a { background:var(--soft); color:var(--text); padding:6px 14px; border-radius:14px; text-decoration:none; font-weight:700; font-size:.9rem; }
+  .box { background:var(--soft); border-radius:16px; padding:14px 18px; margin:0 0 8px; }
+  .box ul { margin:0; }
+  a { color:var(--accent); }
+  code { background:var(--soft); padding:1px 6px; border-radius:6px; font-size:.9em; }
+  table { width:100%; border-collapse:collapse; margin:6px 0 12px; font-size:.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:800; }
+  footer { color:var(--muted); font-size:.85rem; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+
+<article id="tr" lang="tr">
+  <h1>Flow State Gizlilik Politikası</h1>
+  <p class="meta">Son güncelleme: 10 Aralık 2026</p>
+  <nav class="lang"><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
+
+  <p>Flow State, ders çalışma süreni takip eden bir uygulamadır (Windows ve Android). Bu metin, uygulamanın hangi verileri neden tuttuğunu, kimlerin görebildiğini ve verini nasıl silebileceğini anlatır. Uygulamanın geliştiricisi Puelvo, bu verilerin sorumlusudur. İletişim: <strong>[iletişim e-postası]</strong></p>
+
+  <h2>Kısaca</h2>
+  <div class="box"><ul>
+    <li>Hesap açmadan da kullanabilirsin; o zaman çalışma verilerin yalnızca cihazında durur.</li>
+    <li>Hesap açarsan veriler cihazların arasında eşitlenmek için Supabase'de saklanır.</li>
+    <li>Reklam yok, izleme ya da analitik aracı yok, verin satılmaz ya da paylaşılmaz.</li>
+    <li>Hesabını ve buluttaki tüm verini uygulamanın içinden tek seferde silebilirsin.</li>
+  </ul></div>
+
+  <h2>1. Cihazında tutulanlar</h2>
+  <p>Uygulama önce cihazında çalışır; internet olmadan da kullanılabilir. Dersler, çalışma oturumları, jetonlar, satın aldığın dostlar ve süsler, hayvanlara verdiğin isimler, bahçe yerleşimi ve ayarların cihazındaki uygulama klasöründe saklanır (Windows: <code>%APPDATA%\FlowState</code>; Android: uygulamaya özel, diğer uygulamaların okuyamadığı klasör). Oturum anahtarı Windows'ta işletim sisteminin şifrelemesiyle (DPAPI) korunur. Android'in kendi yedekleme özelliği açıksa bu klasör, Google hesabındaki cihaz yedeğine dahil olabilir.</p>
+
+  <h2>2. Hesap açarsan sunucuda tutulanlar</h2>
+  <p>Hesap ve senkron için <a href="https://supabase.com">Supabase</a> altyapısı kullanılır. Herkes yalnızca kendi satırlarını görebilir (satır düzeyinde güvenlik).</p>
+  <table>
+    <tr><th>Veri</th><th>Ne için</th></tr>
+    <tr><td>E-posta adresi ve şifre (şifre Supabase tarafından geri döndürülemez biçimde saklanır; biz göremeyiz)</td><td>Giriş, şifre sıfırlama</td></tr>
+    <tr><td>Hesap kimliği (rastgele bir numara), hesap oluşturma ve son giriş zamanı</td><td>Hesabın çalışması</td></tr>
+    <tr><td>Ders adları ve renkleri</td><td>Cihazlar arası senkron</td></tr>
+    <tr><td>Çalışma oturumları: başlangıç zamanı, süre, hangi derse ait olduğu</td><td>Senkron, istatistikler</td></tr>
+    <tr><td>Satın alınan dostlar ve süsler (kimlik, jeton fiyatı, alım zamanı), hayvan isimleri, bahçe yerleşimi</td><td>Senkron</td></tr>
+    <tr><td>Süren oturumun durumu: ders, başlangıç, geçen süre, çalışıyor/duraklatıldı, son sinyal zamanı</td><td>Diğer cihazında aynı oturumun görünmesi, arkadaş durumu</td></tr>
+  </table>
+  <p>Supabase, hizmetin güvenliği ve işleyişi için istek kayıtları (ör. IP adresi, zaman) tutabilir.</p>
+
+  <h2>3. Sosyal özellikler (isteğe bağlı)</h2>
+  <p>Sosyal sekmesinde bir kullanıcı adı seçersen şunlar da saklanır: kullanıcı adın, "durumumu paylaş" ayarın, arkadaşlıkların ve arkadaşlık isteklerin, kurduğun ya da katıldığın odalar (oda adı, davet kodu, dönem uzunluğu) ve oda üyeliklerin.</p>
+  <p>Başkalarının görebildikleri:</p>
+  <ul>
+    <li><strong>Herhangi bir kullanıcı</strong>, kullanıcı adınla sana arkadaşlık isteği gönderebilir (yani kullanıcı adının var olduğunu görebilir).</li>
+    <li><strong>Arkadaşların</strong>: kullanıcı adın; durum paylaşımı açıksa şu an çalışıp çalışmadığın (çalışıyor / duraklatıldı / çevrimdışı), geçen süre ve seçilen dönemdeki toplam çalışma süren.</li>
+    <li><strong>Aynı odadaki üyeler</strong>: kullanıcı adın ve lider tablosundaki dönem toplamın; durum paylaşımı açıksa canlı durumun.</li>
+  </ul>
+  <p>Ders adların, oturum ayrıntıların ve e-posta adresin kimseyle paylaşılmaz.</p>
+
+  <h2>4. Hata raporları</h2>
+  <p>Ayarlar'daki "Hata raporlarını gönder" açıksa (varsayılan açık), uygulama çöktüğünde, beklenmedik bir hata olduğunda ya da donduğunda geliştiriciye teknik bir rapor gider. Rapor şunları içerir: raporun türü ve zamanı, platform, uygulama sürümü, işletim sistemi sürümü, Android'de cihazın üreticisi ve modeli, hata mesajı ve kod izi (Windows kullanıcı klasörünün adı ve metindeki e-posta adresleri gönderilmeden silinir), uygulamanın o anki durumu (hangi ekran, oturum var mı, geri sayım mı, bahçe düzenleme ya da widget açık mı, donma süresi) ve giriş yaptıysan hesap kimliğin. Ders adların ve çalışma kayıtların rapora girmez. Gönderilemeyen raporlar cihazda en çok 14 gün bekler. Sunucudaki raporları sorunları çözmek için en çok 12 ay tutarız. Ayarı kapatınca bekleyen raporlar da silinir.</p>
+
+  <h2>5. Kullanmadıklarımız</h2>
+  <p>Reklam, reklam kimliği, analitik ya da izleme aracı yok. Konum, kişiler, kamera, mikrofon ya da dosyalarına erişilmez. Android'de yalnızca internet, ağ durumu, bildirim (süren oturum bildirimi) ve titreşim izinleri istenir. Verin satılmaz, reklam için kullanılmaz, Supabase (barındırma) dışında hiçbir üçüncü tarafla paylaşılmaz; yasal bir zorunluluk olursa yalnızca gerektiği kadarı paylaşılır.</p>
+
+  <h2>6. Verinin nerede işlendiği</h2>
+  <p>Sunucu verisi Supabase altyapısında barındırılır. Sunucular Türkiye dışında olabilir; hesap açarak verinin bu amaçla yurt dışında saklanmasına izin vermiş olursun. Bağlantılar şifreli (HTTPS) yapılır.</p>
+
+  <h2>7. Ne kadar süre tutulur</h2>
+  <ul>
+    <li>Hesap verileri, hesabını silene kadar tutulur.</li>
+    <li>Silinen bir ders ya da oturum, diğer cihazların da silebilmesi için "silindi" işaretiyle kalır; hesap silinince tamamen gider.</li>
+    <li>Hata raporları: yukarıda (en çok 12 ay).</li>
+    <li>Hesap silindiğinde veriler hemen silinir; Supabase'in otomatik yedeklerinde, yedekler yenilenene kadar kısa bir süre kalabilir.</li>
+  </ul>
+
+  <h2>8. Hesabını ve verini silmek</h2>
+  <ul>
+    <li><strong>Uygulamada:</strong> Ayarlar → Senkronizasyon → <strong>Hesabı sil</strong>. Onaydan sonra hesabın ve buluttaki tüm verin (dersler, oturumlar, dostlar, süsler, isimler, bahçe yerleşimi, kullanıcı adın, arkadaşlıkların, sahibi olduğun odalar, oda üyeliklerin, hesabına bağlı hata raporları) kalıcı olarak silinir. İstersen bu cihazdaki veriyi de aynı anda silersin.</li>
+    <li><strong>Uygulama olmadan:</strong> <a href="hesap-silme.html">Hesap silme sayfası</a> ya da <strong>[iletişim e-postası]</strong> adresine, hesabının e-postasından "Hesap silme talebi" konulu bir e-posta gönder.</li>
+    <li>Hesap açmadan kullanıyorsan veri yalnızca cihazındadır; uygulamayı kaldırmak siler.</li>
+  </ul>
+
+  <h2>9. Hakların</h2>
+  <p>KVKK (6698 sayılı Kanun, md. 11) ve GDPR kapsamında verine erişme, düzeltme, silme, işlemeye itiraz etme ve verinin bir kopyasını isteme hakların var. Çalışma geçmişini uygulamadan CSV olarak dışa aktarabilirsin. Diğer talepler için <strong>[iletişim e-postası]</strong> adresine yaz; en geç 30 gün içinde yanıt veririz. Kişisel Verileri Koruma Kurumu'na şikâyette bulunma hakkın saklıdır.</p>
+
+  <h2>10. Çocuklar</h2>
+  <p>Flow State 13 yaşından küçük çocuklara yönelik değildir ve bilerek onlardan veri toplamaz. Böyle bir hesabın açıldığını fark edersen bize yaz; hesabı sileriz.</p>
+
+  <h2>11. Değişiklikler</h2>
+  <p>Bu politika değişirse güncel metin bu adreste yayımlanır ve üstteki tarih güncellenir.</p>
+</article>
+
+<article id="en" lang="en">
+  <h1>Flow State Privacy Policy</h1>
+  <p class="meta">Last updated: 10 December 2026</p>
+
+  <p>Flow State is a study-time tracker for Windows and Android. This policy explains what data the app keeps and why, who can see it, and how to delete it. The developer, Puelvo, is responsible for this data. Contact: <strong>[iletişim e-postası]</strong></p>
+
+  <h2>In short</h2>
+  <div class="box"><ul>
+    <li>You can use the app without an account; your study data then stays only on your device.</li>
+    <li>If you create an account, your data is stored on Supabase so your devices can sync.</li>
+    <li>No ads, no tracking or analytics tools; your data is not sold or shared.</li>
+    <li>You can delete your account and all cloud data from inside the app in one step.</li>
+  </ul></div>
+
+  <h2>1. Stored on your device</h2>
+  <p>The app works offline first. Courses, study sessions, coins, purchased animals and decorations, animal names, garden layout and settings are stored in the app folder on your device (Windows: <code>%APPDATA%\FlowState</code>; Android: app-private storage). On Windows the sign-in token is protected with OS encryption (DPAPI). If Android's backup feature is on, this folder may be included in your device backup in your Google account.</p>
+
+  <h2>2. Stored on the server if you create an account</h2>
+  <p>Account and sync use <a href="https://supabase.com">Supabase</a>. Each user can only access their own rows (row-level security).</p>
+  <table>
+    <tr><th>Data</th><th>Purpose</th></tr>
+    <tr><td>Email address and password (the password is stored hashed by Supabase; we cannot see it)</td><td>Sign-in, password reset</td></tr>
+    <tr><td>Account ID (a random identifier), account creation and last sign-in time</td><td>Running the account</td></tr>
+    <tr><td>Course names and colours</td><td>Sync across devices</td></tr>
+    <tr><td>Study sessions: start time, duration, course</td><td>Sync, statistics</td></tr>
+    <tr><td>Purchased animals and decorations (ID, coin price, purchase time), animal names, garden layout</td><td>Sync</td></tr>
+    <tr><td>Current session state: course, start, elapsed time, running/paused, last heartbeat</td><td>Showing the same session on your other device, friend status</td></tr>
+  </table>
+  <p>Supabase may keep request logs (e.g. IP address, time) for security and operation of the service.</p>
+
+  <h2>3. Social features (optional)</h2>
+  <p>If you choose a username in the Social tab, we also store your username, your "share my status" setting, your friendships and friend requests, rooms you create or join (room name, invite code, period length) and your room memberships.</p>
+  <p>What others can see:</p>
+  <ul>
+    <li><strong>Any user</strong> can send you a friend request by your username (so they can tell that the username exists).</li>
+    <li><strong>Your friends</strong>: your username; if status sharing is on, whether you are studying right now (studying / paused / offline), the elapsed time and your total study time for the selected period.</li>
+    <li><strong>Members of the same room</strong>: your username and your period total on the leaderboard; your live status if sharing is on.</li>
+  </ul>
+  <p>Your course names, session details and email address are never shared.</p>
+
+  <h2>4. Error reports</h2>
+  <p>If "Send error reports" is on in Settings (on by default), a technical report is sent to the developer when the app crashes, hits an unexpected error or freezes. It contains: report type and time, platform, app version, OS version, on Android the device manufacturer and model, the error message and stack trace (the Windows user folder name and any email addresses are removed before sending), the app state at the time (which screen, whether a session is running, countdown, garden editing or widget mode, freeze duration) and, if you are signed in, your account ID. Course names and study records are not included. Unsent reports wait on the device for at most 14 days. We keep reports on the server for at most 12 months to fix problems. Turning the setting off also deletes pending reports.</p>
+
+  <h2>5. What we do not use</h2>
+  <p>No ads, advertising ID, analytics or tracking tools. No access to location, contacts, camera, microphone or your files. On Android the app only asks for internet, network state, notifications (ongoing session notification) and vibration. Your data is not sold, not used for advertising and not shared with any third party other than Supabase (hosting), except where required by law and then only as much as required.</p>
+
+  <h2>6. Where data is processed</h2>
+  <p>Server data is hosted on Supabase infrastructure. Servers may be outside Turkey; by creating an account you agree to your data being stored abroad for this purpose. All connections are encrypted (HTTPS).</p>
+
+  <h2>7. How long we keep data</h2>
+  <ul>
+    <li>Account data is kept until you delete your account.</li>
+    <li>A deleted course or session is kept with a "deleted" mark so your other devices can delete it too; it is removed entirely when the account is deleted.</li>
+    <li>Error reports: see above (at most 12 months).</li>
+    <li>When an account is deleted, data is removed immediately; it may remain in Supabase's automatic backups for a short time until those backups rotate.</li>
+  </ul>
+
+  <h2>8. Deleting your account and data</h2>
+  <ul>
+    <li><strong>In the app:</strong> Settings → Sync → <strong>Delete account</strong> ("Hesabı sil"). After confirmation your account and all cloud data (courses, sessions, animals, decorations, names, garden layout, username, friendships, rooms you own, room memberships and error reports linked to your account) are permanently deleted. You can also delete the data on that device at the same time.</li>
+    <li><strong>Without the app:</strong> see the <a href="hesap-silme.html#en">account deletion page</a> or email <strong>[iletişim e-postası]</strong> from your account's email address with the subject "Account deletion request".</li>
+    <li>If you use the app without an account, data is only on your device; uninstalling the app removes it.</li>
+  </ul>
+
+  <h2>9. Your rights</h2>
+  <p>Under Turkish data protection law (KVKK, Art. 11) and the GDPR you have the right to access, correct and delete your data, to object to processing and to receive a copy of your data. You can export your study history as CSV in the app. For any other request write to <strong>[iletişim e-postası]</strong>; we reply within 30 days. You may also complain to your data protection authority.</p>
+
+  <h2>10. Children</h2>
+  <p>Flow State is not directed at children under 13 and does not knowingly collect data from them. If you notice such an account, contact us and we will delete it.</p>
+
+  <h2>11. Changes</h2>
+  <p>If this policy changes, the current text is published at this address and the date above is updated.</p>
+</article>
+
+<footer>Flow State · Puelvo</footer>
+</main>
+</body>
+</html>

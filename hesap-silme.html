@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow State · Hesap ve veri silme</title>
+<!-- Google Play "uygulama dışından hesap silme" bağlantısı olarak Play Console'a bu sayfanın adresi girilir. -->
+<style>
+  :root { --bg:#FFF7EE; --card:#FFFFFF; --line:#F1E3D6; --text:#3B2C25; --muted:#8A766A; --accent:#5B8CFF; --soft:#FBF0E6; --danger:#EF5D6C; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1E1B27; --card:#353042; --line:#4D465C; --text:#F5EEE7; --muted:#ADA2B4; --accent:#7FA6FF; --soft:#443D53; --danger:#FF7683; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
+  article { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:28px 30px; margin-bottom:28px; }
+  h1 { font-size:1.8rem; line-height:1.2; margin:0 0 6px; font-weight:900; }
+  h2 { font-size:1.15rem; margin:26px 0 8px; font-weight:800; }
+  p, li { margin:0 0 10px; }
+  ol, ul { padding-left:22px; margin:0 0 10px; }
+  .meta { color:var(--muted); font-size:.92rem; margin:0 0 18px; }
+  .lang { display:flex; gap:10px; margin:0 0 18px; }
+  .lang a { background:var(--soft); color:var(--text); padding:6px 14px; border-radius:14px; text-decoration:none; font-weight:700; font-size:.9rem; }
+  .box { background:var(--soft); border-radius:16px; padding:14px 18px; margin:0 0 10px; }
+  .warn { color:var(--danger); font-weight:800; }
+  a { color:var(--accent); }
+  footer { color:var(--muted); font-size:.85rem; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+
+<article id="tr" lang="tr">
+  <h1>Flow State hesabını ve verini silme</h1>
+  <p class="meta">Flow State · Puelvo</p>
+  <nav class="lang"><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
+
+  <h2>1. Uygulamanın içinden (en hızlı yol)</h2>
+  <ol>
+    <li>Flow State'i aç, <strong>Ayarlar</strong>'a git.</li>
+    <li><strong>Senkronizasyon</strong> bölümünde <strong>Hesabı sil</strong>'e dokun.</li>
+    <li>Uyarıyı onayla, sonra <strong>SİL</strong> ya da e-posta adresini yazıp onayla.</li>
+  </ol>
+  <p>Hesabın ve buluttaki verin hemen silinir. İstersen o cihazdaki veriyi de aynı anda silebilirsin.</p>
+
+  <h2>2. Uygulamaya erişemiyorsan</h2>
+  <div class="box">
+    <p><strong>[iletişim e-postası]</strong> adresine, <strong>hesabına kayıtlı e-posta adresinden</strong> şu e-postayı gönder:</p>
+    <ul>
+      <li>Konu: <strong>Hesap silme talebi</strong></li>
+      <li>İçerik: "Flow State hesabımın ve tüm verimin silinmesini istiyorum."</li>
+    </ul>
+  </div>
+  <p>Talebin hesabın sahibinden geldiğini doğrulamak için gerekirse e-postana bir onay mesajı göndeririz. Talebi en geç 30 gün içinde tamamlar ve sana haber veririz. Şifreni hatırlamıyorsan önce uygulamadaki "Şifremi unuttum" ile şifreni sıfırlayıp 1. yolu da kullanabilirsin.</p>
+
+  <h2>Neler silinir</h2>
+  <ul>
+    <li>Hesabın (e-posta adresi, şifre, oturumlar)</li>
+    <li>Dersler ve çalışma oturumları</li>
+    <li>Satın alınan dostlar ve süsler, hayvan isimleri, bahçe yerleşimi, süren oturum durumu</li>
+    <li>Kullanıcı adın, arkadaşlıkların ve istekler, sahibi olduğun odalar ve oda üyeliklerin</li>
+    <li>Hesabına bağlı hata raporları</li>
+  </ul>
+  <h2>Neler kalabilir</h2>
+  <ul>
+    <li>Supabase'in otomatik veritabanı yedeklerinde, yedekler yenilenene kadar kısa bir süre.</li>
+    <li>Hesaba bağlı olmayan (giriş yapmadan gönderilmiş) hata raporları; bunlar seni tanımlayan bilgi içermez ve en çok 12 ay tutulur.</li>
+    <li>Cihazındaki veri: hesabı silerken "bu cihazdaki verileri de sil" seçmediysen, ya da uygulamayı kaldırana kadar.</li>
+  </ul>
+  <p class="warn">Silme geri alınamaz.</p>
+  <p>Ayrıntılar: <a href="gizlilik.html">Gizlilik politikası</a></p>
+</article>
+
+<article id="en" lang="en">
+  <h1>Delete your Flow State account and data</h1>
+  <p class="meta">Flow State · Puelvo</p>
+
+  <h2>1. In the app (fastest)</h2>
+  <ol>
+    <li>Open Flow State and go to <strong>Settings</strong> ("Ayarlar").</li>
+    <li>In the <strong>Sync</strong> ("Senkronizasyon") section, tap <strong>Delete account</strong> ("Hesabı sil").</li>
+    <li>Confirm the warning, then type <strong>SİL</strong> or your email address and confirm.</li>
+  </ol>
+  <p>Your account and cloud data are deleted immediately. You can also delete the data on that device at the same time.</p>
+
+  <h2>2. If you cannot use the app</h2>
+  <div class="box">
+    <p>Send an email <strong>from the email address registered to your account</strong> to <strong>[iletişim e-postası]</strong>:</p>
+    <ul>
+      <li>Subject: <strong>Account deletion request</strong></li>
+      <li>Body: "Please delete my Flow State account and all my data."</li>
+    </ul>
+  </div>
+  <p>If needed we will send a confirmation message to verify that the request comes from the account owner. We complete the request within 30 days and let you know. If you forgot your password, you can reset it with "Şifremi unuttum" (Forgot password) in the app and use option 1.</p>
+
+  <h2>What is deleted</h2>
+  <ul>
+    <li>Your account (email address, password, sign-in sessions)</li>
+    <li>Courses and study sessions</li>
+    <li>Purchased animals and decorations, animal names, garden layout, current session state</li>
+    <li>Your username, friendships and requests, rooms you own and your room memberships</li>
+    <li>Error reports linked to your account</li>
+  </ul>
+  <h2>What may remain</h2>
+  <ul>
+    <li>Supabase's automatic database backups, for a short time until they rotate.</li>
+    <li>Error reports not linked to an account (sent while signed out); they contain nothing that identifies you and are kept for at most 12 months.</li>
+    <li>Data on your device, if you did not choose to delete it when deleting the account, until you uninstall the app.</li>
+  </ul>
+  <p class="warn">Deletion cannot be undone.</p>
+  <p>Details: <a href="gizlilik.html#en">Privacy policy</a></p>
+</article>
+
+<footer>Flow State · Puelvo</footer>
+</main>
+</body>
+</html>

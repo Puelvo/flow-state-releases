@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Flow State · Yeni şifre belirle</title>
+<!--
+  "Şifremi unuttum" e-postasındaki bağlantı buraya döner (AccountRules.ResetPasswordUrl).
+  Supabase adresin sonuna #access_token=...&type=recovery ekler; bu sayfa o anahtarla yeni şifreyi kaydeder
+  (PUT /auth/v1/user). Anahtar yalnızca bu tarayıcıda kalır, hiçbir yere kaydedilmez.
+  Supabase panelinde: Authentication → URL Configuration → Redirect URLs listesine bu sayfanın adresi eklenmeli.
+-->
+<style>
+  :root { --bg:#FFF7EE; --card:#FFFFFF; --line:#F1E3D6; --text:#3B2C25; --muted:#8A766A; --accent:#5B8CFF; --soft:#FBF0E6; --danger:#EF5D6C; --good:#2FB67C; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1E1B27; --card:#353042; --line:#4D465C; --text:#F5EEE7; --muted:#ADA2B4; --accent:#7FA6FF; --soft:#443D53; --danger:#FF7683; --good:#4FCE97; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width:440px; margin:0 auto; padding:48px 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:28px 26px; }
+  h1 { font-size:1.5rem; margin:0 0 6px; font-weight:900; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); font-size:.95rem; }
+  label { display:block; font-weight:800; font-size:.85rem; color:var(--muted); margin:16px 4px 6px; }
+  input { width:100%; padding:12px 14px; border-radius:14px; border:2px solid var(--line); background:var(--soft); color:var(--text); font:inherit; }
+  input:focus { outline:none; border-color:var(--accent); }
+  button { margin-top:22px; width:100%; padding:13px; border:0; border-radius:16px; background:var(--accent); color:#fff; font:inherit; font-weight:900; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  #msg { margin-top:14px; font-weight:700; font-size:.95rem; }
+  .err { color:var(--danger); }
+  .ok { color:var(--good); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>Yeni şifre belirle</h1>
+    <p class="sub">Flow State hesabın için yeni bir şifre seç. Sonra uygulamada bu şifreyle giriş yap.</p>
+    <form id="form" hidden>
+      <label for="pw">Yeni şifre (en az 8 karakter)</label>
+      <input id="pw" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="pw2">Yeni şifre (tekrar)</label>
+      <input id="pw2" type="password" autocomplete="new-password" minlength="8" required>
+      <button id="save" type="submit">Kaydet</button>
+    </form>
+    <p id="msg" role="status"></p>
+  </div>
+</main>
+<script>
+  // Herkese açık bilgiler (uygulamadakiyle aynı; veriyi koruyan satır düzeyinde güvenliktir).
+  const SUPABASE_URL = "https://lopwfjomaycoitgwwrwt.supabase.co";
+  const API_KEY = "sb_publishable_VmAehDrlNceCNp-P8QptVQ_Q-qkEZ1P";
+  const MIN = 8;
+
+  const form = document.getElementById("form"), msg = document.getElementById("msg"), save = document.getElementById("save");
+  const say = (t, cls) => { msg.textContent = t; msg.className = cls || ""; };
+
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const token = hash.get("access_token");
+  // Anahtar adres çubuğunda ve geçmişte kalmasın.
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+
+  if (hash.get("error")) {
+    say(hash.get("error_code") === "otp_expired"
+      ? "Bağlantının süresi dolmuş ya da daha önce kullanılmış. Uygulamada \"Şifremi unuttum\" ile yeni bağlantı iste."
+      : "Bağlantı geçersiz. Uygulamada \"Şifremi unuttum\" ile yeni bağlantı iste.", "err");
+  } else if (!token || hash.get("type") !== "recovery") {
+    say("Bu sayfa, şifre sıfırlama e-postasındaki bağlantıyla açılmalı. Uygulamada \"Şifremi unuttum\" ile bağlantı iste.", "err");
+  } else {
+    form.hidden = false;
+    document.getElementById("pw").focus();
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pw = document.getElementById("pw").value, pw2 = document.getElementById("pw2").value;
+    if (pw.length < MIN) return say(`Şifre en az ${MIN} karakter olmalı.`, "err");
+    if (pw !== pw2) return say("İki şifre aynı değil.", "err");
+    save.disabled = true; say("Kaydediliyor…");
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+        method: "PUT",
+        headers: { "apikey": API_KEY, "Authorization": `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pw })
+      });
+      if (res.ok) {
+        form.hidden = true;
+        say("Şifren değişti. Flow State'e dönüp yeni şifrenle giriş yapabilirsin.", "ok");
+        return;
+      }
+      const body = await res.json().catch(() => ({}));
+      const m = (body.msg || body.message || "") + " " + (body.error_code || "");
+      if (/different from the old|same_password/i.test(m)) say("Yeni şifre eskisiyle aynı olamaz.", "err");
+      else if (/weak/i.test(m)) say("Şifre çok zayıf. Daha uzun ya da daha karışık bir şifre seç.", "err");
+      else if (res.status === 401 || res.status === 403 || /expired|jwt/i.test(m)) {
+        form.hidden = true;
+        say("Bağlantının süresi dolmuş. Uygulamada \"Şifremi unuttum\" ile yeni bağlantı iste.", "err");
+      }
+      else say("Şifre kaydedilemedi. Biraz sonra tekrar dene.", "err");
+    } catch {
+      say("Bağlanılamadı. İnternet bağlantını kontrol edip tekrar dene.", "err");
+    } finally {
+      save.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
